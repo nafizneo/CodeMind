@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #09090b;
+  --color-surface: #111114;
+  --color-surface-elevated: #17171b;
+  --color-border-subtle: #232329;
+  --color-border-strong: #32323b;
+  --color-accent: #5e6ad2;
+  --color-accent-hover: #6e7bf2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for light text on dark neutral surfaces */
+  body {
+    letter-spacing: 0.005em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5e6ad2;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Custom restrained dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272f;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a46;
+}
+
+/* Syntax highlighting token palette (sophisticated cool neutral dark) */
+.tok-keyword { color: #a5b4fc; }
+.tok-type { color: #7dd3fc; }
+.tok-string { color: #86efac; }
+.tok-number { color: #fcd34d; }
+.tok-comment { color: #6b7280; font-style: italic; }
+.tok-function { color: #c4b5fd; }
+.tok-operator { color: #94a3b8; }
+.tok-property { color: #e2e8f0; }
+.tok-plain { color: #d4d4d8; }

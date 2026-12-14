@@ -1,0 +1,6 @@
+{
+  "name": "CodeMind",
+  "description": "AI-powered codebase intelligence platform for analyzing, navigating, and understanding complex software repositories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
